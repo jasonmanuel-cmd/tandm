@@ -4,7 +4,7 @@ import { SITE } from '../data/site';
 
 const TOS = [
   ['Payment', 'Payment is required in full immediately upon project completion. Any deviations from this policy must be documented and approved prior to the commencement of work.'],
-  ['Included labor and additional work', "Every job includes up to three hours of crew labor for the agreed work, regardless of load size. Estimates are based on the work and conditions known at the time. If the work requires more than three hours, including because of conditions we could not see when estimating, T&M Hauling may charge for additional labor. We will explain the extra work and charge and get your approval in writing before continuing with billable work beyond the included three hours."],
+  ['Included labor and additional work', "Each agreed load includes up to three hours of on-site crew labor. Estimates are based on the work and conditions known at the time. Extra crew labor beyond three hours is $85 per hour. We will explain the extra work and charge and get your approval in writing before continuing."],
   ['Waste Restrictions', 'Customer warrants that all materials provided for disposal are free of hazardous substances (e.g., paint, oil, asbestos, batteries, etc.).'],
   ['Fees', 'Customer is liable for all fees associated with undisclosed hazardous waste and any unforeseen disposal/dumping costs.'],
   ['Electronic Payment', 'Customer consents to the use of electronic payment processing if deemed necessary by T&M.'],
@@ -106,6 +106,8 @@ const schema = [{ '@type': 'ContactPage', name: 'Contact & booking', url: `${SIT
       <h2>Free photo estimate</h2>
       <p class="lede">No payment and no deposit — we review your photos and follow up with a quote. Add as many photos as help tell the story.</p>
 
+      <p class="notice"><strong>Each agreed load includes up to 3 hours of crew labor.</strong> Extra crew labor is $85 per hour and requires your written approval before we continue.</p>
+
       <form id="form-estimate" class="form quote-box" action="https://formsubmit.co/tandmhaulingbak@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
         <input type="hidden" name="_subject" value="T&M Hauling — FREE ESTIMATE (photos · no deposit)" />
         <input type="hidden" name="_captcha" value="true" />
@@ -151,6 +153,8 @@ const schema = [{ '@type': 'ContactPage', name: 'Contact & booking', url: `${SIT
       <span class="eyebrow">Option B</span>
       <h2>Book the job</h2>
       <p class="lede">1) Submit details + photos below. 2) You'll go to Stripe for a flat <strong>$30 non-refundable deposit</strong> to hold your crew and date. 3) The $30 is credited toward your final invoice.</p>
+
+      <p class="notice"><strong>Each agreed load includes up to 3 hours of crew labor.</strong> Extra crew labor is $85 per hour and requires your written approval before we continue.</p>
 
       <form id="form-book-job" class="form quote-box" novalidate>
         <input type="hidden" name="_subject" value="T&M Hauling — JOB BOOKING ($30 non-refundable deposit · photos attached)" />
