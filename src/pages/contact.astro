@@ -322,7 +322,10 @@ const schema = [{ '@type': 'ContactPage', name: 'Contact & booking', url: `${SIT
             service: service,
             signature: f('signature').value.trim(),
             signature_date: f('signature_date').value,
-            accept_terms: f('accept_terms').checked
+            accept_terms: f('accept_terms').checked,
+            website: f('website').value,
+            _gotcha: f('_gotcha').value,
+            form_started_at: f('form_started_at').value
           });
         };
       }

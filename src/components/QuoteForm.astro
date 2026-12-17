@@ -5,6 +5,8 @@ const { defaultService = '', id = 'quote' } = Astro.props;
 ---
 
 <form class="form" id={id} novalidate>
+  <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap" />
+  <input type="hidden" name="form_started_at" value="" />
   <div class="row">
     <label>Name<input name="name" autocomplete="name" required /></label>
     <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
@@ -26,6 +28,8 @@ const { defaultService = '', id = 'quote' } = Astro.props;
   document.querySelectorAll('form.form').forEach((form) => {
     if (form.dataset.bound) return;
     form.dataset.bound = '1';
+    const started = form.querySelector('[name="form_started_at"]');
+    if (started) started.value = String(Date.now());
     const msg = form.querySelector('.form-msg');
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -45,6 +49,7 @@ const { defaultService = '', id = 'quote' } = Astro.props;
         });
         if (!r.ok) throw new Error('bad');
         form.reset();
+        if (started) started.value = String(Date.now());
         msg.className = 'form-msg ok';
         msg.textContent = "Got it! We'll text or call you shortly.";
       } catch {
@@ -54,3 +59,7 @@ const { defaultService = '', id = 'quote' } = Astro.props;
     });
   });
 </script>
+
+<style>
+  .trap { opacity: 0; width: 1px; height: 1px; position: absolute; left: -9999px; }
+</style>
