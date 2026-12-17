@@ -23,4 +23,6 @@ Existing: `ADMIN_PASSWORD`, `ADMIN_SECRET`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER
 
 Phone system (Phase 1): `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER`, `OWNER_PHONE`; optional `RING_SECONDS` (default 20), `SMS_AI_MODEL`, `PUBLIC_BASE_URL`.
 
+Lead text alerts: `LEAD_SMS_ALERTS=on` turns them on; `LEAD_ALERT_PHONE` is who gets texted (comma-separated US numbers). Uses the same three `TWILIO_*` vars. Off by default, so nothing texts until all are set.
+
 Never commit secrets; `.env*` and `.vercel` are git-ignored.

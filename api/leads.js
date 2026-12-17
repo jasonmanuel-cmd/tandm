@@ -3,10 +3,12 @@
  * Saves a contact form lead to the Neon database and sends auto-reply to customer.
  * Env vars: DATABASE_URL (set by the Vercel Neon integration)
  * For auto-reply: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS (optional — skips if unset)
+ * For crew text alerts: LEAD_SMS_ALERTS=on, LEAD_ALERT_PHONE, TWILIO_* (see _lib/leadAlert.js)
  */
 import { createTransport } from 'nodemailer';
 import { applySecurityHeaders, applyCors, enforceRateLimit, ensureOrigin } from './_lib/security.js';
 import { insertLead } from './_lib/db.js';
+import { leadSpamReason, sendLeadAlert } from './_lib/leadAlert.js';
 
 function getTransporter() {
     const host = process.env.SMTP_HOST;
@@ -75,8 +77,18 @@ export default async function handler(req, res) {
     // signature_date must be a real date or empty; anything else is dropped rather than failing the save
     const sigDate = /^\d{4}-\d{2}-\d{2}$/.test(signature_date) ? signature_date : '';
 
+    // Entered by the crew on site, not a new customer: no alert.
+    const crewEntered = service === 'On-site signed agreement';
+    const spam = crewEntered ? '' : leadSpamReason(body);
+    if (spam) console.log('leads: flagged as likely bot:', spam);
+
     try {
-        await insertLead({ name, email, phone, message, service, source: 'contact_form', signature, signature_date: sigDate, accept_terms });
+        await insertLead({ name, email, phone, message, service, source: spam ? 'contact_form_suspect' : 'contact_form', signature, signature_date: sigDate, accept_terms });
+
+        if (!spam && !crewEntered) {
+            const alert = await sendLeadAlert({ name, phone, service, message });
+            if (alert.skipped && alert.skipped !== 'disabled') console.log('lead alert skipped:', alert.skipped);
+        }
 
         if (email) sendAutoReply(email, name);
         if (signature) sendAdminLeadNotification(name, email, phone, service, signature, signature_date);
